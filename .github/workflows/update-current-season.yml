@@ -1,0 +1,41 @@
+name: 올 시즌 지수 자동 갱신
+
+on:
+  schedule:
+    - cron: '17 10 * * *'   # 매일 10:17 UTC = 한국 시간 19:17 (원자료는 매일 07:00 UTC쯤 갱신)
+  workflow_dispatch:         # Actions 탭에서 'Run workflow'로 바로 돌릴 수도 있음
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-current-season
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SEASON: '2027'   # 진행 중인 시즌의 끝 연도 (2026-27 = 2027)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: 계산에 쓰는 패키지 설치 (사이트를 만든 판과 같은 판)
+        run: pip install pandas==3.0.5 pyarrow==26.0.1 numpy==2.5.3 scipy==1.18.1
+      - name: 올 시즌만 다시 계산
+        run: python -I pipeline/update_current.py "$SEASON" . | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 바뀐 파일 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "바뀐 파일 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ index.html
+          git commit -m "올 시즌 기록 자동 갱신 ($(date -u +%F))"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
