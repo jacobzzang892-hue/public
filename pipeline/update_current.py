@@ -136,6 +136,16 @@ def main():
     idx = os.path.join(site, 'index.html')
     html = open(idx, encoding='utf-8').read()
     open(idx, 'w', encoding='utf-8').write(replace_meta_in_html(html, meta_text))
+    # 6) 선수 기본 정보(드래프트·출생 국가·키·몸무게): 이번 시즌 player_core로 새 선수까지 채운다. 실패해도 지수 갱신은 그대로 둔다
+    try:
+        core = os.path.join(work, f'player_core_{y}.parquet')
+        urllib.request.urlretrieve(f'{REL}/espn_nba_player_core/player_core_{y}.parquet', core)
+        sys.path.insert(0, PIPE)
+        import make_bio
+        left = make_bio.update_season(core, data, y)
+        print('선수 기본 정보 갱신' + (f' (정보 없는 선수 {len(left)}명)' if left else ''))
+    except Exception as e:
+        print('선수 기본 정보는 이번에 갱신하지 못함:', e)
     ko = json.load(open(os.path.join(data, 'ko.json')))
     miss = sorted({r[1] for r in new['rows'] if r[1] not in ko})
     if miss: print('한글 이름이 없는 선수(영어 이름으로 표시됨):', ', '.join(miss))

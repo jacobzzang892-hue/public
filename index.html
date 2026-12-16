@@ -554,10 +554,25 @@ function toObj(cols, r) {
 const loading = {};
 /* 선수 한국어 이름 전체 표 (data/ko.json). 못 불러오면 위의 기본 표만 씀 */
 const koReady = fetch('data/ko.json').then(r => r.ok ? r.json() : {}).then(d => { KO = Object.assign({}, d, KO_FIX); }).catch(() => {});
+/* 선수 기본 정보 (data/bio.json, ESPN 선수 정보): [드래프트 "연도|라운드|순위" 또는 "U"(언드래프티) 또는 ""(확인 안 됨), 출생 국가, 키 cm, 몸무게 kg] */
+let BIO = {};
+const bioReady = fetch('data/bio.json').then(r => r.ok ? r.json() : {}).then(d => { BIO = d; }).catch(() => {});
+function bioLine(p) {
+  const b = BIO[p.id];
+  if (!b) return '';
+  const [dr, nat, h, w] = b;
+  let draft = '확인 안 됨';
+  if (dr === 'U') draft = '언드래프티';
+  else if (dr) {
+    const [yy, rd, pk] = dr.split('|');
+    draft = `${yy}년` + (rd ? ` ${rd}라운드` : '') + (pk ? ` 전체 ${pk}순위` : ' 지명');
+  }
+  return `<div class="facts bio"><span>드래프트 <b>${draft}</b></span><span title="ESPN 자료의 출생 국가 기준">국적(출생지) <b>${nat ? esc(nat) : '정보 없음'}</b></span>${h ? `<span>키 <b class="num">${h}</b>cm</span>` : ''}${w ? `<span>몸무게 <b class="num">${w}</b>kg</span>` : ''}</div>`;
+}
 function loadSeason(y) {
   if (S[y]) return Promise.resolve(S[y]);
   if (loading[y]) return loading[y];
-  loading[y] = Promise.all([fetch(isPO(y) ? `data/p${String(y).slice(1)}.json` : `data/s${y}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), koReady]).then(([d]) => {
+  loading[y] = Promise.all([fetch(isPO(y) ? `data/p${String(y).slice(1)}.json` : `data/s${y}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), koReady, bioReady]).then(([d]) => {
     const players = d.rows.map(r => {
       const o = toObj(ROW_COLS, r);
       o.q = !!o.q; o.ko = KO[o.name] || ''; o.key = norm(o.name) + ' ' + norm(o.ko);
@@ -1032,6 +1047,7 @@ function renderPlayer() {
         ${p.ko ? `<span class="en">${esc(p.name)}</span>` : ''}
         <div id="twinBox" class="twin" hidden></div>
         <div class="facts"><span><b>${p.stints ? p.stints.map(t => esc(teamName(t.team))).join(' → ') : esc(teamName(p.team))}</b></span><span>${POS_KO[p.pos] || p.pos || ''}</span><span><b class="num">${p.G}</b>경기</span><span>평균 <b class="num">${f1(p.MPG)}</b>분</span><span>총 <b class="num">${p.MP.toLocaleString()}</b>분</span></div>
+        ${bioLine(p)}
       </div>
       <div class="panel hero">
         <span class="eyebrow">코트 영향력 지수</span>
