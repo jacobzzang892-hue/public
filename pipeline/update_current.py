@@ -146,6 +146,13 @@ def main():
         print('선수 기본 정보 갱신' + (f' (정보 없는 선수 {len(left)}명)' if left else ''))
     except Exception as e:
         print('선수 기본 정보는 이번에 갱신하지 못함:', e)
+    # 7) 야투·3점·자유투 성공/시도 개수 (사이트 값과 모두 맞을 때만 붙임). 실패해도 지수 갱신은 그대로 둔다
+    try:
+        sys.path.insert(0, PIPE)
+        import make_shots
+        make_shots.process_year(data, y, os.path.join(work, 'rawall', f'player_box_{y}.parquet'), kinds=('s',))
+    except Exception as e:
+        print('슈팅 개수는 이번에 붙이지 못함:', e)
     ko = json.load(open(os.path.join(data, 'ko.json')))
     miss = sorted({r[1] for r in new['rows'] if r[1] not in ko})
     if miss: print('한글 이름이 없는 선수(영어 이름으로 표시됨):', ', '.join(miss))
