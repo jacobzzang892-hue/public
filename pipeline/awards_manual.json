@@ -1,0 +1,783 @@
+{
+ "_note": "Basketball-Reference 데이터셋(sumitrodatta/bball-reference-datasets)에 없는 수상. 시즌은 끝나는 해(2026 = 2025-26). 출처: NBA.com 수상 역사 페이지(파이널 MVP, 컨퍼런스 파이널 MVP, NBA컵, 스포츠맨십, 팀동료, 허슬), Wikipedia(올스타전 MVP), basketball-reference.com/awards/awards_2026.html 및 pr.nba.com(2025-26 정규 수상). 2026-12-20 확인. CHAMP은 1993-94~2025-26 우승 팀(사이트 팀 약어), BREF_ALIAS는 이름이 크게 달라 자동 연결이 안 되는 선수(bref id → ESPN id).",
+ "FMVP": {
+  "1980": [
+   "Magic Johnson"
+  ],
+  "1981": [
+   "Cedric Maxwell"
+  ],
+  "1982": [
+   "Magic Johnson"
+  ],
+  "1983": [
+   "Moses Malone"
+  ],
+  "1984": [
+   "Larry Bird"
+  ],
+  "1985": [
+   "Kareem Abdul-Jabbar"
+  ],
+  "1986": [
+   "Larry Bird"
+  ],
+  "1987": [
+   "Magic Johnson"
+  ],
+  "1988": [
+   "James Worthy"
+  ],
+  "1989": [
+   "Joe Dumars"
+  ],
+  "1990": [
+   "Isiah Thomas"
+  ],
+  "1991": [
+   "Michael Jordan"
+  ],
+  "1992": [
+   "Michael Jordan"
+  ],
+  "1993": [
+   "Michael Jordan"
+  ],
+  "1994": [
+   "Hakeem Olajuwon"
+  ],
+  "1995": [
+   "Hakeem Olajuwon"
+  ],
+  "1996": [
+   "Michael Jordan"
+  ],
+  "1997": [
+   "Michael Jordan"
+  ],
+  "1998": [
+   "Michael Jordan"
+  ],
+  "1999": [
+   "Tim Duncan"
+  ],
+  "2000": [
+   "Shaquille O'Neal"
+  ],
+  "2001": [
+   "Shaquille O'Neal"
+  ],
+  "2002": [
+   "Shaquille O'Neal"
+  ],
+  "2003": [
+   "Tim Duncan"
+  ],
+  "2004": [
+   "Chauncey Billups"
+  ],
+  "2005": [
+   "Tim Duncan"
+  ],
+  "2006": [
+   "Dwyane Wade"
+  ],
+  "2007": [
+   "Tony Parker"
+  ],
+  "2008": [
+   "Paul Pierce"
+  ],
+  "2009": [
+   "Kobe Bryant"
+  ],
+  "2010": [
+   "Kobe Bryant"
+  ],
+  "2011": [
+   "Dirk Nowitzki"
+  ],
+  "2012": [
+   "LeBron James"
+  ],
+  "2013": [
+   "LeBron James"
+  ],
+  "2014": [
+   "Kawhi Leonard"
+  ],
+  "2015": [
+   "Andre Iguodala"
+  ],
+  "2016": [
+   "LeBron James"
+  ],
+  "2017": [
+   "Kevin Durant"
+  ],
+  "2018": [
+   "Kevin Durant"
+  ],
+  "2019": [
+   "Kawhi Leonard"
+  ],
+  "2020": [
+   "LeBron James"
+  ],
+  "2021": [
+   "Giannis Antetokounmpo"
+  ],
+  "2022": [
+   "Stephen Curry"
+  ],
+  "2023": [
+   "Nikola Jokic"
+  ],
+  "2024": [
+   "Jaylen Brown"
+  ],
+  "2025": [
+   "Shai Gilgeous-Alexander"
+  ],
+  "2026": [
+   "Jalen Brunson"
+  ]
+ },
+ "ECFMVP": {
+  "2022": [
+   "Jayson Tatum"
+  ],
+  "2023": [
+   "Jimmy Butler"
+  ],
+  "2024": [
+   "Jaylen Brown"
+  ],
+  "2025": [
+   "Pascal Siakam"
+  ],
+  "2026": [
+   "Jalen Brunson"
+  ]
+ },
+ "WCFMVP": {
+  "2022": [
+   "Stephen Curry"
+  ],
+  "2023": [
+   "Nikola Jokic"
+  ],
+  "2024": [
+   "Luka Doncic"
+  ],
+  "2025": [
+   "Shai Gilgeous-Alexander"
+  ],
+  "2026": [
+   "Victor Wembanyama"
+  ]
+ },
+ "ASMVP": {
+  "1980": [
+   "George Gervin"
+  ],
+  "1981": [
+   "Nate Archibald"
+  ],
+  "1982": [
+   "Larry Bird"
+  ],
+  "1983": [
+   "Julius Erving"
+  ],
+  "1984": [
+   "Isiah Thomas"
+  ],
+  "1985": [
+   "Ralph Sampson"
+  ],
+  "1986": [
+   "Isiah Thomas"
+  ],
+  "1987": [
+   "Tom Chambers"
+  ],
+  "1988": [
+   "Michael Jordan"
+  ],
+  "1989": [
+   "Karl Malone"
+  ],
+  "1990": [
+   "Magic Johnson"
+  ],
+  "1991": [
+   "Charles Barkley"
+  ],
+  "1992": [
+   "Magic Johnson"
+  ],
+  "1993": [
+   "Karl Malone",
+   "John Stockton"
+  ],
+  "1994": [
+   "Scottie Pippen"
+  ],
+  "1995": [
+   "Mitch Richmond"
+  ],
+  "1996": [
+   "Michael Jordan"
+  ],
+  "1997": [
+   "Glen Rice"
+  ],
+  "1998": [
+   "Michael Jordan"
+  ],
+  "2000": [
+   "Shaquille O'Neal",
+   "Tim Duncan"
+  ],
+  "2001": [
+   "Allen Iverson"
+  ],
+  "2002": [
+   "Kobe Bryant"
+  ],
+  "2003": [
+   "Kevin Garnett"
+  ],
+  "2004": [
+   "Shaquille O'Neal"
+  ],
+  "2005": [
+   "Allen Iverson"
+  ],
+  "2006": [
+   "LeBron James"
+  ],
+  "2007": [
+   "Kobe Bryant"
+  ],
+  "2008": [
+   "LeBron James"
+  ],
+  "2009": [
+   "Kobe Bryant",
+   "Shaquille O'Neal"
+  ],
+  "2010": [
+   "Dwyane Wade"
+  ],
+  "2011": [
+   "Kobe Bryant"
+  ],
+  "2012": [
+   "Kevin Durant"
+  ],
+  "2013": [
+   "Chris Paul"
+  ],
+  "2014": [
+   "Kyrie Irving"
+  ],
+  "2015": [
+   "Russell Westbrook"
+  ],
+  "2016": [
+   "Russell Westbrook"
+  ],
+  "2017": [
+   "Anthony Davis"
+  ],
+  "2018": [
+   "LeBron James"
+  ],
+  "2019": [
+   "Kevin Durant"
+  ],
+  "2020": [
+   "Kawhi Leonard"
+  ],
+  "2021": [
+   "Giannis Antetokounmpo"
+  ],
+  "2022": [
+   "Stephen Curry"
+  ],
+  "2023": [
+   "Jayson Tatum"
+  ],
+  "2024": [
+   "Damian Lillard"
+  ],
+  "2025": [
+   "Stephen Curry"
+  ],
+  "2026": [
+   "Anthony Edwards"
+  ]
+ },
+ "CUPMVP": {
+  "2024": [
+   "LeBron James"
+  ],
+  "2025": [
+   "Giannis Antetokounmpo"
+  ],
+  "2026": [
+   "Jalen Brunson"
+  ],
+  "2027": [
+   "Jayson Tatum"
+  ]
+ },
+ "CUPT": {
+  "2024": [
+   "Giannis Antetokounmpo",
+   "Anthony Davis",
+   "Kevin Durant",
+   "Tyrese Haliburton",
+   "LeBron James"
+  ],
+  "2025": [
+   "Giannis Antetokounmpo",
+   "Shai Gilgeous-Alexander",
+   "Damian Lillard",
+   "Alperen Sengun",
+   "Trae Young"
+  ],
+  "2026": [
+   "Jalen Brunson",
+   "Luka Doncic",
+   "De'Aaron Fox",
+   "Shai Gilgeous-Alexander",
+   "Karl-Anthony Towns"
+  ],
+  "2027": [
+   "Jayson Tatum",
+   "Victor Wembanyama",
+   "Cooper Flagg",
+   "Giannis Antetokounmpo",
+   "Deni Avdija",
+   "Stephon Castle"
+  ]
+ },
+ "SPORT": {
+  "1996": [
+   "Joe Dumars"
+  ],
+  "1997": [
+   "Terrell Brandon"
+  ],
+  "1998": [
+   "Avery Johnson"
+  ],
+  "1999": [
+   "Hersey Hawkins"
+  ],
+  "2000": [
+   "Eric Snow"
+  ],
+  "2001": [
+   "David Robinson"
+  ],
+  "2002": [
+   "Steve Smith"
+  ],
+  "2003": [
+   "Ray Allen"
+  ],
+  "2004": [
+   "P.J. Brown"
+  ],
+  "2005": [
+   "Grant Hill"
+  ],
+  "2006": [
+   "Elton Brand"
+  ],
+  "2007": [
+   "Luol Deng"
+  ],
+  "2008": [
+   "Grant Hill"
+  ],
+  "2009": [
+   "Chauncey Billups"
+  ],
+  "2010": [
+   "Grant Hill"
+  ],
+  "2011": [
+   "Stephen Curry"
+  ],
+  "2012": [
+   "Jason Kidd"
+  ],
+  "2013": [
+   "Jason Kidd"
+  ],
+  "2014": [
+   "Mike Conley"
+  ],
+  "2015": [
+   "Kyle Korver"
+  ],
+  "2016": [
+   "Mike Conley"
+  ],
+  "2017": [
+   "Kemba Walker"
+  ],
+  "2018": [
+   "Kemba Walker"
+  ],
+  "2019": [
+   "Mike Conley"
+  ],
+  "2020": [
+   "Vince Carter"
+  ],
+  "2021": [
+   "Jrue Holiday"
+  ],
+  "2022": [
+   "Patty Mills"
+  ],
+  "2023": [
+   "Mike Conley"
+  ],
+  "2024": [
+   "Tyrese Maxey"
+  ],
+  "2025": [
+   "Jrue Holiday"
+  ],
+  "2026": [
+   "Derrick White"
+  ]
+ },
+ "TEAMMATE": {
+  "2013": [
+   "Chauncey Billups"
+  ],
+  "2014": [
+   "Shane Battier"
+  ],
+  "2015": [
+   "Tim Duncan"
+  ],
+  "2016": [
+   "Vince Carter"
+  ],
+  "2017": [
+   "Dirk Nowitzki"
+  ],
+  "2018": [
+   "Jamal Crawford"
+  ],
+  "2019": [
+   "Mike Conley"
+  ],
+  "2020": [
+   "Jrue Holiday"
+  ],
+  "2021": [
+   "Damian Lillard"
+  ],
+  "2022": [
+   "Jrue Holiday"
+  ],
+  "2023": [
+   "Jrue Holiday"
+  ],
+  "2024": [
+   "Mike Conley"
+  ],
+  "2025": [
+   "Stephen Curry"
+  ],
+  "2026": [
+   "DeAndre Jordan"
+  ]
+ },
+ "HUSTLE": {
+  "2017": [
+   "Patrick Beverley"
+  ],
+  "2018": [
+   "Amir Johnson"
+  ],
+  "2019": [
+   "Marcus Smart"
+  ],
+  "2020": [
+   "Montrezl Harrell"
+  ],
+  "2021": [
+   "Thaddeus Young"
+  ],
+  "2022": [
+   "Marcus Smart"
+  ],
+  "2023": [
+   "Marcus Smart"
+  ],
+  "2024": [
+   "Alex Caruso"
+  ],
+  "2025": [
+   "Draymond Green"
+  ],
+  "2026": [
+   "Moussa Diabate"
+  ]
+ },
+ "CHAMP_PRE": {
+  "1980": "LAL",
+  "1981": "BOS",
+  "1982": "LAL",
+  "1983": "PHI",
+  "1984": "BOS",
+  "1985": "LAL",
+  "1986": "BOS",
+  "1987": "LAL",
+  "1988": "LAL",
+  "1989": "DET",
+  "1990": "DET",
+  "1991": "CHI",
+  "1992": "CHI",
+  "1993": "CHI"
+ },
+ "S2026": {
+  "votes": {
+   "MVP": [
+    [
+     "Shai Gilgeous-Alexander",
+     1,
+     0.939
+    ],
+    [
+     "Nikola Jokic",
+     2,
+     0.634
+    ],
+    [
+     "Victor Wembanyama",
+     3,
+     0.569
+    ],
+    [
+     "Luka Doncic",
+     4,
+     0.25
+    ],
+    [
+     "Cade Cunningham",
+     5,
+     0.117
+    ],
+    [
+     "Jaylen Brown",
+     6,
+     0.089
+    ],
+    [
+     "Kawhi Leonard",
+     7,
+     0.001
+    ],
+    [
+     "Donovan Mitchell",
+     7,
+     0.001
+    ]
+   ],
+   "ROY": [
+    [
+     "Cooper Flagg",
+     1,
+     0.824
+    ],
+    [
+     "Kon Knueppel",
+     2,
+     0.772
+    ],
+    [
+     "VJ Edgecombe",
+     3,
+     0.192
+    ],
+    [
+     "Dylan Harper",
+     4,
+     0.01
+    ],
+    [
+     "Cedric Coward",
+     5,
+     0.002
+    ]
+   ],
+   "DPOY": [
+    [
+     "Victor Wembanyama",
+     1,
+     null
+    ],
+    [
+     "Chet Holmgren",
+     2,
+     null
+    ],
+    [
+     "Ausar Thompson",
+     3,
+     null
+    ]
+   ],
+   "SMOY": [
+    [
+     "Keldon Johnson",
+     1,
+     null
+    ],
+    [
+     "Jaime Jaquez Jr.",
+     2,
+     null
+    ],
+    [
+     "Tim Hardaway Jr.",
+     3,
+     null
+    ]
+   ],
+   "MIP": [
+    [
+     "Nickeil Alexander-Walker",
+     1,
+     null
+    ],
+    [
+     "Jalen Duren",
+     2,
+     null
+    ],
+    [
+     "Deni Avdija",
+     3,
+     null
+    ]
+   ],
+   "CPOY": [
+    [
+     "Shai Gilgeous-Alexander",
+     1,
+     null
+    ],
+    [
+     "Jamal Murray",
+     2,
+     null
+    ],
+    [
+     "Anthony Edwards",
+     3,
+     null
+    ]
+   ]
+  },
+  "AN1": [
+   "Shai Gilgeous-Alexander",
+   "Nikola Jokic",
+   "Victor Wembanyama",
+   "Luka Doncic",
+   "Cade Cunningham"
+  ],
+  "AN2": [
+   "Jaylen Brown",
+   "Kawhi Leonard",
+   "Donovan Mitchell",
+   "Kevin Durant",
+   "Jalen Brunson"
+  ],
+  "AN3": [
+   "Tyrese Maxey",
+   "Jamal Murray",
+   "Jalen Johnson",
+   "Jalen Duren",
+   "Chet Holmgren"
+  ],
+  "AD1": [
+   "Victor Wembanyama",
+   "Chet Holmgren",
+   "Ausar Thompson",
+   "Rudy Gobert",
+   "Derrick White"
+  ],
+  "AD2": [
+   "Scottie Barnes",
+   "Cason Wallace",
+   "Bam Adebayo",
+   "OG Anunoby",
+   "Dyson Daniels"
+  ],
+  "AR1": [
+   "VJ Edgecombe",
+   "Cooper Flagg",
+   "Kon Knueppel",
+   "Dylan Harper",
+   "Cedric Coward"
+  ],
+  "AR2": [
+   "Maxime Raynaud",
+   "Derik Queen",
+   "Jeremiah Fears",
+   "Ace Bailey",
+   "Collin Murray-Boyles"
+  ]
+ },
+ "CHAMP": {
+  "1994": "HOU",
+  "1995": "HOU",
+  "1996": "CHI",
+  "1997": "CHI",
+  "1998": "CHI",
+  "1999": "SA",
+  "2000": "LAL",
+  "2001": "LAL",
+  "2002": "LAL",
+  "2003": "SA",
+  "2004": "DET",
+  "2005": "SA",
+  "2006": "MIA",
+  "2007": "SA",
+  "2008": "BOS",
+  "2009": "LAL",
+  "2010": "LAL",
+  "2011": "DAL",
+  "2012": "MIA",
+  "2013": "MIA",
+  "2014": "SA",
+  "2015": "GS",
+  "2016": "CLE",
+  "2017": "GS",
+  "2018": "GS",
+  "2019": "TOR",
+  "2020": "LAL",
+  "2021": "MIL",
+  "2022": "GS",
+  "2023": "DEN",
+  "2024": "BOS",
+  "2025": "OKC",
+  "2026": "NY"
+ },
+ "BREF_ALIAS": {
+  "herrmwa01": "3058"
+ }
+}

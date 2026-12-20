@@ -28,6 +28,12 @@ jobs:
         run: pip install pandas==3.0.5 pyarrow==26.0.1 numpy==2.5.3 scipy==1.18.1
       - name: 올 시즌만 다시 계산
         run: python -I pipeline/update_current.py "$SEASON" . | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 수상 기록 다시 만들기 (Basketball-Reference 데이터셋, 실패해도 계속)
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 https://github.com/sumitrodatta/bball-reference-datasets.git "$RUNNER_TEMP/bref"
+          pip install pandas==3.0.5 -q
+          python -I pipeline/make_awards.py "$RUNNER_TEMP/bref/Data" data | tee -a "$GITHUB_STEP_SUMMARY"
       - name: 바뀐 파일 올리기
         env:
           GH_TOKEN: ${{ github.token }}

@@ -37,6 +37,9 @@
   --wood-2: #dba56a;
   --wood-3: #b97a3e;
   --good-wash: rgba(22, 160, 114, 0.10);
+  --gold-bg: #fff1cc;
+  --gold-ink: #6e4600;
+  --gold-line: #e2b23f;
   --bad-wash: rgba(214, 69, 69, 0.08);
   --f-display: "Black Han Sans", "IBM Plex Sans KR", system-ui, sans-serif;
   --f-score: "Bebas Neue", "Oswald", "Arial Narrow", "IBM Plex Sans KR", sans-serif;
@@ -49,7 +52,7 @@
     --axis: #3b4455; --accent: #f27a3a; --accent-ink: #12161e; --accent-wash: rgba(242, 122, 58, 0.14); --pos: #4b8ef0; --neg: #ec6b6b;
     --ser-a: #4b8ef0; --ser-b: #f07a3a; --ser-c: #1fb784; --ser-d: #e0a414; --dot: #485062; --warn-bg: #33270f; --warn-ink: #f3cf86; --ring: rgba(255,255,255,0.10);
     --board: #05080d; --board-2: #121a28; --board-ink: #f2f4f8; --board-mute: #8e98aa; --board-line: rgba(255, 255, 255, 0.08); --led: #ffbe3d;
-    --wood-1: #8a5c2f; --wood-2: #9c6a39; --wood-3: #7a4f27; --good-wash: rgba(31, 183, 132, 0.13); --bad-wash: rgba(236, 107, 107, 0.11);
+    --wood-1: #8a5c2f; --wood-2: #9c6a39; --wood-3: #7a4f27; --good-wash: rgba(31, 183, 132, 0.13); --bad-wash: rgba(236, 107, 107, 0.11); --gold-bg: rgba(255, 190, 61, 0.16); --gold-ink: #ffd27a; --gold-line: rgba(255, 190, 61, 0.55);
     color-scheme: dark;
   }
 }
@@ -58,7 +61,7 @@
   --axis: #3b4455; --accent: #f27a3a; --accent-ink: #12161e; --accent-wash: rgba(242, 122, 58, 0.14); --pos: #4b8ef0; --neg: #ec6b6b;
   --ser-a: #4b8ef0; --ser-b: #f07a3a; --ser-c: #1fb784; --ser-d: #e0a414; --dot: #485062; --warn-bg: #33270f; --warn-ink: #f3cf86; --ring: rgba(255,255,255,0.10);
   --board: #05080d; --board-2: #121a28; --board-ink: #f2f4f8; --board-mute: #8e98aa; --board-line: rgba(255, 255, 255, 0.08); --led: #ffbe3d;
-  --wood-1: #8a5c2f; --wood-2: #9c6a39; --wood-3: #7a4f27; --good-wash: rgba(31, 183, 132, 0.13); --bad-wash: rgba(236, 107, 107, 0.11);
+  --wood-1: #8a5c2f; --wood-2: #9c6a39; --wood-3: #7a4f27; --good-wash: rgba(31, 183, 132, 0.13); --bad-wash: rgba(236, 107, 107, 0.11); --gold-bg: rgba(255, 190, 61, 0.16); --gold-ink: #ffd27a; --gold-line: rgba(255, 190, 61, 0.55);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -118,6 +121,32 @@ main { padding-block: 20px 56px; }
 .imp b { font-size: 17px; color: var(--ink); font-weight: 600; margin-right: 1px; }
 .chip { font-size: 12.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); }
 .chip.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+/* 수상 칩: 1 금색(우승·파이널 MVP·MVP) 2 주황 테두리(주요 개인상·올-NBA·올-디펜시브) 3 보통(올스타 등) 4·투표 순위 흐리게 */
+.aws { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.aw { font-size: 12.5px; line-height: 1.35; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); white-space: nowrap; }
+.aw small { font-size: 11.5px; color: var(--muted); }
+.aw b { font-weight: 700; color: inherit; }
+.aw-1 { background: var(--gold-bg); color: var(--gold-ink); border-color: var(--gold-line); font-weight: 600; }
+.aw-1 small { color: inherit; opacity: 0.8; }
+.aw-2 { border-color: var(--accent); color: var(--ink); background: var(--accent-wash); }
+.aw-3 { color: var(--ink); }
+.aw-4 { color: var(--ink-2); }
+.aw-v { background: transparent; border-style: dashed; color: var(--muted); }
+.aw-now { margin-top: 8px; }
+.aw-cap { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-right: 2px; }
+.aw-none { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+.aw-sum { margin: 4px 0 10px; }
+.aw-tg { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); margin: 0 0 8px; cursor: pointer; }
+.aw-tbl td:first-child { width: 1%; }
+.aw-tbl tr.aw-cur td { background: var(--accent-wash); }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.aw-dot { display: inline-block; margin-left: 6px; font-size: 11px; padding: 0 6px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-ink); border: 1px solid var(--gold-line); vertical-align: 1px; }
+.vs-head .aws .aw { font-size: 12px; padding: 2px 8px; }
+.aw-cmp td:first-child { min-width: 6.2em; }
+.aw-cmp td.r { white-space: normal; }
+.aw-cmp td.r .desc { white-space: nowrap; }
+@media (max-width: 760px) { .aw { white-space: normal; } }
+
 
 /* 클래식 스탯 */
 .classic { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -557,6 +586,93 @@ const koReady = fetch('data/ko.json').then(r => r.ok ? r.json() : {}).then(d => 
 /* 선수 기본 정보 (data/bio.json, ESPN 선수 정보): [드래프트 "연도|라운드|순위" 또는 "U"(언드래프티) 또는 ""(확인 안 됨), 출생 국가, 키 cm, 몸무게 kg] */
 let BIO = {};
 const bioReady = fetch('data/bio.json').then(r => r.ok ? r.json() : {}).then(d => { BIO = d; }).catch(() => {});
+/* 수상 기록 (data/awards.json): {선수 id: [[시즌(끝나는 해), 코드, 부가정보], ...]} — pipeline/make_awards.py */
+let AW = {};
+const awardsReady = fetch('data/awards.json').then(r => r.ok ? r.json() : {}).then(d => { AW = d; }).catch(() => {});
+/* 코드 → [표시 이름, 등급(1 최상위 · 2 주요 · 3 선정 · 4 기타)] */
+const AWD = {
+  CHAMP: ['NBA 우승', 1], FMVP: ['파이널 MVP', 1], MVP: ['정규시즌 MVP', 1],
+  ECFMVP: ['동부 컨퍼런스 파이널 MVP', 2], WCFMVP: ['서부 컨퍼런스 파이널 MVP', 2],
+  DPOY: ['올해의 수비수', 2], ROY: ['신인왕', 2], SMOY: ['올해의 식스맨', 2], MIP: ['기량발전상', 2], CPOY: ['올해의 클러치 선수', 2],
+  AN1: ['올-NBA 퍼스트 팀', 2], AN2: ['올-NBA 세컨드 팀', 2], AN3: ['올-NBA 서드 팀', 2],
+  AD1: ['올-디펜시브 퍼스트 팀', 2], AD2: ['올-디펜시브 세컨드 팀', 2],
+  AR1: ['올-루키 퍼스트 팀', 3], AR2: ['올-루키 세컨드 팀', 3],
+  AS: ['올스타', 3], ASX: ['올스타 선정 (부상 등으로 불참)', 3], ASMVP: ['올스타전 MVP', 2],
+  CUPMVP: ['NBA컵 MVP', 2], CUPT: ['NBA컵 올토너먼트 팀', 3],
+  SPORT: ['스포츠맨십상', 4], TEAMMATE: ['올해의 팀동료상', 4], HUSTLE: ['허슬상', 4]
+};
+const VOTE_KO = { MVP: 'MVP', DPOY: '올해의 수비수', ROY: '신인왕', SMOY: '식스맨', MIP: '기량발전상', CPOY: '클러치 선수' };
+const PO_AW = new Set(['CHAMP', 'FMVP', 'ECFMVP', 'WCFMVP']);
+let awShowVotes = true;
+try { awShowVotes = localStorage.getItem('cii-awv') !== '0'; } catch (e) {}
+const awList = id => AW[id] || [];
+const awOf = (id, yr) => awList(id).filter(e => e[0] === yr);
+const seasonYear = y => +String(y).replace('P', '');
+const seasonLab = yr => (SM.get(String(yr)) || {}).label || `${yr - 1}-${String(yr).slice(2)}`;
+function awChip(e, small) {
+  const [, c, x] = e;
+  if (c[0] === 'v') {
+    const [rk, sh] = x || [];
+    return `<span class="aw aw-v" title="${sh != null ? `득표율 ${(sh * 100).toFixed(1)}% (받은 점수 ÷ 받을 수 있는 최대 점수)` : '득표율 자료 없음'}">${VOTE_KO[c.slice(1)]} 투표 ${rk}위</span>`;
+  }
+  const d = AWD[c]; if (!d) return '';
+  const tip = typeof x === 'number' ? ` title="득표율 ${(x * 100).toFixed(1)}%"` : '';
+  return `<span class="aw aw-${d[1]}"${tip}>${c === 'CHAMP' ? '🏆 ' : ''}${d[0]}</span>`;
+}
+/* 한 시즌 수상 칩. po=true면 플레이오프 수상을 앞에 */
+function awChips(list, po, votes) {
+  const L = list.filter(e => votes || e[1][0] !== 'v');
+  if (po) L.sort((a, b) => PO_AW.has(b[1]) - PO_AW.has(a[1]));
+  return L.map(e => awChip(e)).join('');
+}
+/* 통산 요약: [[라벨, 횟수, 등급, 세부]] — upto가 있으면 그 시즌까지만 센다 */
+const AW_GROUPS = [
+  ['NBA 우승', ['CHAMP'], 1], ['파이널 MVP', ['FMVP'], 1], ['정규시즌 MVP', ['MVP'], 1],
+  ['컨퍼런스 파이널 MVP', ['ECFMVP', 'WCFMVP'], 2], ['올-NBA', ['AN1', 'AN2', 'AN3'], 2], ['올-디펜시브', ['AD1', 'AD2'], 2],
+  ['올스타', ['AS', 'ASX'], 3], ['올해의 수비수', ['DPOY'], 2], ['신인왕', ['ROY'], 2], ['올해의 식스맨', ['SMOY'], 2],
+  ['기량발전상', ['MIP'], 2], ['올해의 클러치 선수', ['CPOY'], 2], ['올스타전 MVP', ['ASMVP'], 2], ['NBA컵 MVP', ['CUPMVP'], 2],
+  ['NBA컵 올토너먼트 팀', ['CUPT'], 3], ['올-루키', ['AR1', 'AR2'], 3], ['스포츠맨십상', ['SPORT'], 4], ['올해의 팀동료상', ['TEAMMATE'], 4], ['허슬상', ['HUSTLE'], 4]
+];
+const SUB_KO = { AN1: '퍼스트', AN2: '세컨드', AN3: '서드', AD1: '퍼스트', AD2: '세컨드', AR1: '퍼스트', AR2: '세컨드', ECFMVP: '동부', WCFMVP: '서부', AS: '출전', ASX: '불참' };
+function awCount(id, codes, upto) {
+  const L = awList(id).filter(e => codes.includes(e[1]) && (upto == null || e[0] <= upto));
+  const sub = codes.length > 1 ? codes.map(c => [c, L.filter(e => e[1] === c).length]).filter(([, n]) => n) : [];
+  return { n: L.length, sub: sub.map(([c, n]) => `${SUB_KO[c]} ${n}`).join(' · '), yrs: L.map(e => e[0]) };
+}
+function bestVote(id, code, upto) {
+  const L = awList(id).filter(e => (e[1] === code || e[1] === 'v' + code) && (upto == null || e[0] <= upto));
+  if (!L.length) return null;
+  return Math.min(...L.map(e => e[1] === code ? 1 : e[2][0]));
+}
+function awSummary(id) {
+  return AW_GROUPS.map(([lab, codes, t]) => { const c = awCount(id, codes); return c.n ? `<span class="aw aw-${t}" title="${c.yrs.map(seasonLab).join(', ')}">${lab} <b class="num">${c.n}</b>회${c.sub ? `<small> (${c.sub})</small>` : ''}</span>` : ''; }).join('');
+}
+/* 선수 분석: 수상 경력 패널 */
+function awardsPanel(p, y) {
+  const all = awList(p.id), cur = seasonYear(y), po = isPO(y);
+  if (!all.length) return `<div class="panel"><h2>수상 경력</h2><p class="lede">이 선수는 자료에 있는 수상·선정 기록이 없습니다. 올스타, 올-NBA·올-디펜시브·올-루키 팀, 정규시즌·플레이오프 개인상, 수상 투표에서 표를 받은 기록, 우승까지 모두 찾아본 결과입니다.</p></div>`;
+  const years = [...new Set(all.map(e => e[0]))].sort((a, b) => b - a);
+  const rows = years.map(yr => {
+    const L = awOf(p.id, yr), shown = awChips(L, po && yr === cur, awShowVotes);
+    if (!shown) return '';
+    const has = SM.has(String(yr)), go = has ? (po && SM.has('P' + yr) ? 'P' + yr : String(yr)) : null;
+    return `<tr class="${yr === cur ? 'aw-cur' : ''}"><td class="nw">${go && yr !== cur ? `<button type="button" class="linkish" data-goy="${go}">${seasonLab(yr)}</button>` : seasonLab(yr)}${yr === cur ? '<span class="desc">보고 있는 시즌</span>' : (has ? '' : '<span class="desc">지수 범위 밖</span>')}</td><td><div class="aws">${shown}</div></td></tr>`;
+  }).join('');
+  const nv = all.filter(e => e[1][0] === 'v').length;
+  return `<div class="panel" id="awPanel">
+      <h2>수상 경력</h2>
+      <p class="lede">시즌별 수상과 선정 기록입니다. 시즌 이름을 누르면 그 시즌 분석으로 넘어갑니다. 금색은 우승·파이널 MVP·정규시즌 MVP, 주황 테두리는 주요 개인상과 올-NBA·올-디펜시브 팀입니다.</p>
+      <div class="aws aw-sum">${awSummary(p.id)}</div>
+      ${nv ? `<label class="aw-tg"><input type="checkbox" id="awVotes" ${awShowVotes ? 'checked' : ''}> 수상하지 못한 투표 순위도 보기 (MVP·올해의 수비수 등에서 표를 받은 기록 ${nv}건)</label>` : ''}
+      <div class="tbl-wrap"><table class="aw-tbl"><thead><tr><th>시즌</th><th>수상·선정</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">자료: Basketball-Reference(정규시즌 개인상과 투표, 올-NBA·올-디펜시브·올-루키, 올스타 선정)와 NBA.com(파이널·컨퍼런스 파이널 MVP, NBA컵, 스포츠맨십·팀동료·허슬상, 2025-26 시즌 수상), 2026년 12월 기준. 시즌은 시즌이 끝나는 해 기준이라 NBA컵은 그 해 12월에 열린 시즌에 들어갑니다. 우승은 1993-94시즌부터는 플레이오프에서 우승 팀으로 뛴 선수, 1979-80~1992-93시즌은 우승 팀 명단에 있던 선수입니다. 1979-80시즌 이전의 우승, 파이널 MVP, 올스타전 MVP는 넣지 않았습니다. '불참'은 올스타로 뽑혔지만 부상 등으로 경기에 나서지 않은 경우입니다. 이달의 선수, 주간 MVP는 넣지 않았습니다.</p>
+    </div>`;
+}
+function bindAwards(el) {
+  el.querySelectorAll('[data-goy]').forEach(b => b.onclick = () => { setSeason(b.dataset.goy); scrollTo({ top: 0 }); });
+  const t = el.querySelector('#awVotes');
+  if (t) t.onchange = () => { awShowVotes = t.checked; try { localStorage.setItem('cii-awv', t.checked ? '1' : '0'); } catch (e) {} renderCurrent(); };
+}
 function bioLine(p) {
   const b = BIO[p.id];
   if (!b) return '';
@@ -572,7 +688,7 @@ function bioLine(p) {
 function loadSeason(y) {
   if (S[y]) return Promise.resolve(S[y]);
   if (loading[y]) return loading[y];
-  loading[y] = Promise.all([fetch(isPO(y) ? `data/p${String(y).slice(1)}.json` : `data/s${y}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), koReady, bioReady]).then(([d]) => {
+  loading[y] = Promise.all([fetch(isPO(y) ? `data/p${String(y).slice(1)}.json` : `data/s${y}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), koReady, bioReady, awardsReady]).then(([d]) => {
     const players = d.rows.map(r => {
       const o = toObj(ROW_COLS, r);
       o.q = !!o.q; o.ko = KO[o.name] || ''; o.key = norm(o.name) + ' ' + norm(o.ko);
@@ -1048,6 +1164,7 @@ function renderPlayer() {
         <div id="twinBox" class="twin" hidden></div>
         <div class="facts"><span><b>${p.stints ? p.stints.map(t => esc(teamName(t.team))).join(' → ') : esc(teamName(p.team))}</b></span><span>${POS_KO[p.pos] || p.pos || ''}</span><span><b class="num">${p.G}</b>경기</span><span>평균 <b class="num">${f1(p.MPG)}</b>분</span><span>총 <b class="num">${p.MP.toLocaleString()}</b>분</span></div>
         ${bioLine(p)}
+        ${(() => { const L = awOf(p.id, seasonYear(y)), c = awChips(L, s.po, false); return c ? `<div class="aws aw-now"><span class="aw-cap">${s.label.replace(' 플레이오프', '')} 시즌 수상</span>${c}</div>` : (awList(p.id).length ? `<p class="aw-none">이 시즌 수상·선정 기록 없음 · 통산 기록은 아래 '수상 경력'</p>` : ''); })()}
       </div>
       <div class="panel hero">
         <span class="eyebrow">코트 영향력 지수</span>
@@ -1064,6 +1181,8 @@ function renderPlayer() {
       <div class="classic">${classic.map(([ko, k]) => { const pc = statPct(y, p, k); return `<div class="stat"><span class="lbl">${ko}</span><span class="val num">${f1(p[k])}</span>${meter(pc)}<span class="pct">${topTxt(pc)}</span></div>`; }).join('')}</div>
       <p class="splits num">야투 ${f1(p.FG)}% · 3점 ${f1(p.TP)}% (경기당 ${f1(p.TPA)}개 시도) · 자유투 ${f1(p.FT)}% (경기당 ${f1(p.FTA)}개) · 경기당 야투 시도 ${f1(p.FGAG)}개 · 실책 ${f1(p.TOV)}개 · 파울 ${f1(p.PF)}개</p>
     </div>
+
+    ${awardsPanel(p, y)}
 
     ${p.stints ? tradePanel(p, y) : ''}
 
@@ -1095,6 +1214,7 @@ function renderPlayer() {
     <div class="grid ${onoffPanel ? 'g2' : ''}">${onoffPanel}${wwPanel}</div>
   </div>`;
   bindTips(el); if (s.hasT) bindMap(y);
+  bindAwards(el);
   twinButtons(p, y);
 }
 /* 같은 해 정규시즌·플레이오프 기록이 모두 있으면 오가기·비교 버튼 */
@@ -1131,6 +1251,26 @@ async function setCmpSeason(k, y) {
   if (other && other.y === y && other.id === c.id && !prevName) c.id = S[y].players.find(x => x.rank === 2)?.id || c.id;
   if (state.view === 'compare') renderCompare();
 }
+/* 비교: 수상 (그 시즌까지 누적 · 통산 · 이 시즌 여부) */
+function awCompare(A, B, ca, cb, head) {
+  if (!A && !B) return '';
+  const ya = ca ? seasonYear(ca.y) : null, yb = cb ? seasonYear(cb.y) : null;
+  const cell = (p, yr, codes, other, oyr) => {
+    if (!p) return '<td class="r">—</td>';
+    const u = awCount(p.id, codes, yr), t = awCount(p.id, codes), now = awOf(p.id, yr).some(e => codes.includes(e[1]));
+    const ou = other ? awCount(other.id, codes, oyr).n : null;
+    const w = other && u.n > ou ? 'win' : '';
+    return `<td class="r ${w}"><span class="num">${u.n}</span>회${now ? '<span class="aw-dot" title="이 시즌에 받음">이 시즌</span>' : ''}${u.sub ? `<span class="desc">${u.sub}</span>` : ''}${t.n > u.n ? `<span class="desc">통산 ${t.n}회</span>` : ''}</td>`;
+  };
+  const rows = AW_GROUPS.filter(([, codes]) => (A && awCount(A.id, codes).n) || (B && awCount(B.id, codes).n))
+    .map(([lab, codes]) => `<tr><td>${lab}</td>${cell(A, ya, codes, B, yb)}${cell(B, yb, codes, A, ya)}</tr>`).join('');
+  const bv = (p, yr) => { if (!p) return '—'; const b = bestVote(p.id, 'MVP', yr), t = bestVote(p.id, 'MVP'); return b ? `${b}위${t && t < b ? `<span class="desc">통산 최고 ${t}위</span>` : ''}` : (t ? `없음<span class="desc">통산 최고 ${t}위</span>` : '없음'); };
+  const anyMvp = (A && bestVote(A.id, 'MVP')) || (B && bestVote(B.id, 'MVP'));
+  return `<div class="panel"><h2>수상 비교</h2>
+      <p class="lede">왼쪽 숫자는 각자 고른 시즌까지 받은 횟수입니다. 그 뒤에 더 받은 것이 있으면 아래에 통산 횟수를 함께 적었습니다. '이 시즌' 표시는 고른 시즌에 받은 상입니다. 그 시즌까지의 횟수가 더 많은 쪽을 굵게 표시했습니다.</p>
+      ${rows || anyMvp ? `<div class="tbl-wrap"><table class="cmp aw-cmp">${head}<tbody>${rows}${anyMvp ? `<tr><td>MVP 투표 최고 순위<span class="desc">그 시즌까지, 수상은 1위</span></td><td class="r">${bv(A, ya)}</td><td class="r">${bv(B, yb)}</td></tr>` : ''}</tbody></table></div>` : '<p class="note">두 선수 모두 자료에 있는 수상·선정 기록이 없습니다.</p>'}
+    </div>`;
+}
 function renderCompare() {
   const el = document.getElementById('view-compare'), ca = state.cmp.a, cb = state.cmp.b;
   const need = [ca, cb].filter(c => c && !S[c.y]).map(c => c.y);
@@ -1147,9 +1287,10 @@ function renderCompare() {
   const strip = (p, o, title, list) => `<div class="vs-block"><span class="vs-cap">${title}</span><dl class="vs-stats">${list.map(([l, k, fmt, b]) => {
       const v = p[k], w = o && b && v != null && o[k] != null && v !== o[k] && (b === 'high' ? v > o[k] : v < o[k]);
       return `<div class="${w ? 'win' : ''}"><dt>${l}</dt><dd class="num">${fmt(v)}</dd></div>`; }).join('')}</dl></div>`;
+  const c0 = (p, sx) => sx.meta.y;
   const CLS = [['득점', 'PTS', f1, 'high'], ['리바운드', 'REB', f1, 'high'], ['어시스트', 'AST', f1, 'high'], ['스틸', 'STL', f1, 'high'], ['블록', 'BLK', f1, 'high']];
   const EFF2 = [['TS%', 'TS', pf, 'high'], ['eFG%', 'EFG', pf, 'high'], ['야투%', 'FG', pf, 'high'], ['3점%', 'TP', pf, 'high'], ['사용률', 'USG', pf, null]];
-  const side = (p, sx, col, c, o) => p ? `<div class="side"><span class="vs-meta"><i style="background:${col}"></i><b>${fl(sx)}</b> · ${esc(p.stints ? p.stints.map(t => teamName(t.team)).join('→') : teamName(p.team))} · ${p.G}경기 · ${f1(p.MPG)}분</span><span class="nm">${esc(dispName(p))}</span>${p.ko ? `<span class="en">${esc(p.name)}</span>` : ''}<span class="sc"><span class="sc-n num">${fx(p.pScore)}</span><small> / 100 ${p.q ? `· ${fl(sx)} ${p.rank}위` : '· 순위 제외'}</small></span>${strip(p, o, '기본 기록 (경기당)', CLS)}${strip(p, o, '효율', EFF2)}</div>`
+  const side = (p, sx, col, c, o) => p ? `<div class="side"><span class="vs-meta"><i style="background:${col}"></i><b>${fl(sx)}</b> · ${esc(p.stints ? p.stints.map(t => teamName(t.team)).join('→') : teamName(p.team))} · ${p.G}경기 · ${f1(p.MPG)}분</span><span class="nm">${esc(dispName(p))}</span>${p.ko ? `<span class="en">${esc(p.name)}</span>` : ''}<span class="sc"><span class="sc-n num">${fx(p.pScore)}</span><small> / 100 ${p.q ? `· ${fl(sx)} ${p.rank}위` : '· 순위 제외'}</small></span>${(() => { const c = awChips(awOf(p.id, seasonYear(c0(p, sx))), sx.po, false); return `<div class="vs-block"><span class="vs-cap">이 시즌 수상</span>${c ? `<div class="aws">${c}</div>` : '<span class="aw-none">없음</span>'}</div>`; })()}${strip(p, o, '기본 기록 (경기당)', CLS)}${strip(p, o, '효율', EFF2)}</div>`
     : `<div class="side"><span class="note">${c && !S[c.y] ? `${SM.get(c.y).label} 시즌 기록을 불러오는 중입니다` : '위에서 선수를 골라 주세요'}</span></div>`;
   const row = (l, k, fmt, better) => {
     const va = A ? A[k] : null, vb = B ? B[k] : null;
@@ -1174,6 +1315,7 @@ function renderCompare() {
       <div class="picker"><span class="lab"><i style="background:var(--ser-b)"></i>선수 B</span><div class="pick-row"><select id="cmpBy" aria-label="선수 B 시즌">${seasonOptions(cb ? cb.y : state.season)}</select><div class="search" id="cmpB"></div></div></div>
     </div><p class="note">두 칸에서 시즌을 따로 고를 수 있습니다. 목록에는 정규시즌과 플레이오프가 모두 있어서, 같은 선수의 정규시즌과 플레이오프도 나란히 볼 수 있습니다. 다른 시즌의 두 선수도, 같은 선수의 서로 다른 시즌도 비교할 수 있습니다. 시즌을 바꾸면 같은 이름의 선수가 그 시즌에 있을 때 그대로 유지됩니다. 맨 위 시즌 선택은 선수 분석과 순위 화면에 쓰입니다.</p></div>
     <div class="panel"><div class="vs-head">${side(A, sA, 'var(--ser-a)', ca, B)}${side(B, sB, 'var(--ser-b)', cb, A)}</div>${notes.length ? `<p class="note" style="margin-top:10px">${notes.join(' ')}</p>` : ''}</div>
+    ${awCompare(A, B, ca, cb, head)}
     <div class="grid g2">
       <div class="panel"><h2>${ax.length === AX.length ? '일곱' : '여섯'} 축 비교</h2>${legend(items)}${(A || B) ? axisMulti(items, (ca || cb).y, false, ax) : ''}</div>
       <div class="panel">
